@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Call - Family Tech Bridge</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .video-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: var(--card-background);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .connection-status {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .status-connecting {
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #fbbf24;
+        }
+        
+        .status-connected {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+        
+        .status-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background: #f3f4f6;
+            border: 2px dashed #d1d5db;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin: 20px 0;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .control-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-mute {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .btn-video {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .btn-screen {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+        
+        .btn-end {
+            background: #991b1b;
+            color: white;
+        }
+        
+        .instructions {
+            background: #f0f9ff;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-color);
+            margin: 30px 0;
+        }
+        
+        .instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .instructions ol {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .pre-call-setup {
+            background: var(--card-background);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+        }
+        
+        .setup-checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .setup-checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .setup-checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .check-icon {
+            color: var(--success-color);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌉 Family Tech Bridge</h1>
+            <p class="tagline">Video Support Session</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="video-container">
+            <!-- Pre-call Setup -->
+            <div id="pre-call-setup" class="pre-call-setup">
+                <h2>🎯 Let's Get You Ready for Your Video Call</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 25px; color: var(--secondary-color);">
+                    Before we start, let's make sure everything is working properly:
+                </p>
+                
+                <ul class="setup-checklist">
+                    <li>
+                        <span class="check-icon">✅</span>
+                        <span><strong>Camera:</strong> Make sure your camera is working (you should see yourself below)</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✅</span>
+                        <span><strong>Microphone:</strong> Check that your microphone can pick up your voice</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✅</span>
+                        <span><strong>Internet:</strong> You're connected to WiFi or internet</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✅</span>
+                        <span><strong>Volume:</strong> Turn up your computer volume so you can hear us</span>
+                    </li>
+                </ul>
+                
+                <div class="video-placeholder" id="camera-preview">
+                    📹 Your camera preview will appear here
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary large" onclick="startVideoCall()">
+                        🚀 I'm Ready - Start My Session
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Call Interface -->
+            <div id="video-call-interface" class="hidden">
+                <div class="video-header">
+                    <h2>📞 Connected to Your Tech Specialist</h2>
+                    <p>Sarah Johnson - Senior Technology Specialist</p>
+                </div>
+
+                <div class="connection-status status-connected" id="connection-status">
+                    🟢 Connected - Your specialist can see and hear you
+                </div>
+
+                <div class="video-placeholder" id="video-display">
+                    📹 Video call in progress
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn btn-mute" onclick="toggleMute()">
+                        🎤 Mute
+                    </button>
+                    <button class="control-btn btn-video" onclick="toggleVideo()">
+                        📹 Camera
+                    </button>
+                    <button class="control-btn btn-screen" onclick="shareScreen()">
+                        🖥️ Share Screen
+                    </button>
+                    <button class="control-btn btn-end" onclick="endCall()">
+                        📞 End Call
+                    </button>
+                </div>
+
+                <div class="instructions">
+                    <h3>During Your Session:</h3>
+                    <ol>
+                        <li><strong>Speak clearly</strong> - Your specialist is here to help at your pace</li>
+                        <li><strong>Ask questions</strong> - No question is too simple or silly</li>
+                        <li><strong>Share your screen</strong> - Click "Share Screen" so we can see what you see</li>
+                        <li><strong>Take notes</strong> - We'll also email you a summary after the call</li>
+                        <li><strong>Don't worry</strong> - We're patient and will repeat anything you need</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Call Ended -->
+            <div id="call-ended" class="hidden">
+                <div class="success-message">
+                    <div class="success-content">
+                        <h2>✅ Session Complete!</h2>
+                        <p style="font-size: 1.2rem; margin: 20px 0;">
+                            Thank you for using Family Tech Bridge. We hope we solved your tech issue!
+                        </p>
+                        
+                        <div style="background: #f0f9ff; padding: 25px; border-radius: 10px; margin: 25px 0; text-align: left;">
+                            <h3>📧 What Happens Next:</h3>
+                            <ul style="font-size: 1.1rem; line-height: 1.8;">
+                                <li>We'll email you a summary of what we covered</li>
+                                <li>You'll receive step-by-step instructions for the solutions we discussed</li>
+                                <li>If you have questions, reply to that email or book another session</li>
+                                <li>We'll follow up in a few days to make sure everything is working</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="btn btn-primary" onclick="location.href='/'">
+                                🏠 Return to Home
+                            </button>
+                            <button class="btn btn-secondary" onclick="location.href='/?book=true'">
+                                📞 Book Another Session
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let isMuted = false;
+        let isVideoOn = true;
+        let isScreenSharing = false;
+
+        function startVideoCall() {
+            document.getElementById('pre-call-setup').classList.add('hidden');
+            document.getElementById('video-call-interface').classList.remove('hidden');
+            
+            // Simulate connection process
+            const statusEl = document.getElementById('connection-status');
+            statusEl.className = 'connection-status status-connecting';
+            statusEl.innerHTML = '🟡 Connecting to your specialist...';
+            
+            setTimeout(() => {
+                statusEl.className = 'connection-status status-connected';
+                statusEl.innerHTML = '🟢 Connected - Your specialist can see and hear you';
+            }, 2000);
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const btn = event.target;
+            if (isMuted) {
+                btn.innerHTML = '🔇 Unmute';
+                btn.style.background = '#fecaca';
+            } else {
+                btn.innerHTML = '🎤 Mute';
+                btn.style.background = '#fee2e2';
+            }
+        }
+
+        function toggleVideo() {
+            isVideoOn = !isVideoOn;
+            const btn = event.target;
+            if (!isVideoOn) {
+                btn.innerHTML = '📹 Turn On Camera';
+                btn.style.background = '#fecaca';
+            } else {
+                btn.innerHTML = '📹 Camera';
+                btn.style.background = '#dbeafe';
+            }
+        }
+
+        function shareScreen() {
+            isScreenSharing = !isScreenSharing;
+            const btn = event.target;
+            if (isScreenSharing) {
+                btn.innerHTML = '🖥️ Stop Sharing';
+                btn.style.background = '#c4b5fd';
+                document.getElementById('video-display').innerHTML = '🖥️ Screen sharing active - Your specialist can see your screen';
+            } else {
+                btn.innerHTML = '🖥️ Share Screen';
+                btn.style.background = '#f3e8ff';
+                document.getElementById('video-display').innerHTML = '📹 Video call in progress';
+            }
+        }
+
+        function endCall() {
+            if (confirm('Are you sure you want to end the call?')) {
+                document.getElementById('video-call-interface').classList.add('hidden');
+                document.getElementById('call-ended').classList.remove('hidden');
+            }
+        }
+
+        // Auto-redirect to booking if called with book parameter
+        if (window.location.search.includes('book=true')) {
+            setTimeout(() => {
+                showBookingForm();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

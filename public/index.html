@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tech Bridge - Tech Support for Seniors</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌉 Family Tech Bridge</h1>
+            <p class="tagline">Patient tech support designed for seniors</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Get Help With Your Technology Today</h2>
+            <p class="hero-text">
+                Struggling with your phone, computer, or tablet? Our friendly specialists will help you 
+                step-by-step through video calls. No confusing tech jargon - just clear, patient guidance.
+            </p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary large" onclick="showBookingForm()">
+                    📞 Book Support Session
+                </button>
+                <button class="btn btn-secondary large" onclick="showPricing()">
+                    💰 View Pricing
+                </button>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing-section" class="pricing hidden">
+            <h2>Simple Pricing</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>One-Time Help</h3>
+                    <div class="price">$49</div>
+                    <p>Perfect for fixing one specific problem</p>
+                    <ul>
+                        <li>✅ 1-hour video support session</li>
+                        <li>✅ Screen sharing to see your device</li>
+                        <li>✅ Email follow-up with instructions</li>
+                        <li>✅ Patient, senior-friendly specialists</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPricing('one-time')">Choose This</button>
+                </div>
+                <div class="pricing-card recommended">
+                    <div class="badge">Most Popular</div>
+                    <h3>Family Plan</h3>
+                    <div class="price">$29<span>/month</span></div>
+                    <p>Unlimited support for your whole family</p>
+                    <ul>
+                        <li>✅ Unlimited video support sessions</li>
+                        <li>✅ Help for multiple family members</li>
+                        <li>✅ Priority booking</li>
+                        <li>✅ 24/7 email support</li>
+                        <li>✅ Monthly tech tips newsletter</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPricing('monthly')">Choose This</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section id="booking-section" class="booking-form hidden">
+            <h2>Book Your Tech Support Session</h2>
+            <form id="appointment-form">
+                <div class="form-section">
+                    <h3>👤 About You</h3>
+                    <div class="form-group">
+                        <label for="customerName">Your Full Name *</label>
+                        <input type="text" id="customerName" name="customerName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerEmail">Your Email Address *</label>
+                        <input type="email" id="customerEmail" name="customerEmail" required>
+                        <small>We'll send your video call link here</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerPhone">Your Phone Number *</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" required>
+                        <small>In case we need to call you</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerAge">Your Age (Optional)</label>
+                        <select id="customerAge" name="customerAge">
+                            <option value="">Prefer not to say</option>
+                            <option value="60-65">60-65</option>
+                            <option value="66-70">66-70</option>
+                            <option value="71-75">71-75</option>
+                            <option value="76-80">76-80</option>
+                            <option value="81+">81+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🔧 Your Tech Issue</h3>
+                    <div class="form-group">
+                        <label for="techIssue">What do you need help with? *</label>
+                        <select id="techIssue" name="techIssue" required onchange="handleIssueChange()">
+                            <option value="">Select your tech issue...</option>
+                            <option value="wifi-internet">WiFi or Internet Problems</option>
+                            <option value="email-setup">Email Setup or Problems</option>
+                            <option value="video-calling">Video Calling (Zoom, FaceTime, etc.)</option>
+                            <option value="phone-tablet">Phone or Tablet Help</option>
+                            <option value="computer-basics">Computer Basics</option>
+                            <option value="printer-issues">Printer Problems</option>
+                            <option value="app-installation">Installing or Using Apps</option>
+                            <option value="online-safety">Online Safety & Scam Prevention</option>
+                            <option value="photo-sharing">Photo Sharing & Storage</option>
+                            <option value="other">Something Else</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="other-issue" style="display: none;">
+                        <label for="otherIssueText">Please describe your issue:</label>
+                        <textarea id="otherIssueText" name="otherIssueText" rows="3" placeholder="Tell us what's troubling you with your technology..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>📅 When Would You Like Help?</h3>
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date *</label>
+                        <input type="date" id="preferredDate" name="preferredDate" required onchange="loadAvailableSlots()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferredTime">Available Times *</label>
+                        <select id="preferredTime" name="preferredTime" required>
+                            <option value="">First, select a date above</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>💳 Session Type</h3>
+                    <div class="form-group">
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="sessionType" value="one-time" required>
+                                <span class="radio-custom"></span>
+                                One-Time Session ($49)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="sessionType" value="monthly" required>
+                                <span class="radio-custom"></span>
+                                Monthly Family Plan ($29/month)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>👨‍👩‍👧‍👦 Family Member (Optional)</h3>
+                    <p class="helper-text">If a family member is helping you with this booking, please provide their information:</p>
+                    
+                    <div class="form-group">
+                        <label for="familyMemberName">Family Member's Name</label>
+                        <input type="text" id="familyMemberName" name="familyMemberName">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="familyMemberEmail">Family Member's Email</label>
+                        <input type="email" id="familyMemberEmail" name="familyMemberEmail">
+                        <small>They'll also receive the appointment details</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideBookingForm()">Cancel</button>
+                    <button type="submit" class="btn btn-primary large">Book My Session</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Success Message -->
+        <section id="success-section" class="success-message hidden">
+            <div class="success-content">
+                <h2>🎉 Your Session is Booked!</h2>
+                <div id="appointment-details"></div>
+                <div class="video-call-info">
+                    <h3>📹 How to Join Your Video Call</h3>
+                    <ol>
+                        <li>We'll send you an email with your video call link</li>
+                        <li>5 minutes before your appointment time, click the link</li>
+                        <li>Your specialist will help you connect if you have trouble</li>
+                        <li>You'll be able to share your screen so we can see what you see</li>
+                    </ol>
+                    <p class="reassurance">
+                        <strong>Don't worry!</strong> Our specialists are trained to be patient and will guide you through everything step by step.
+                    </p>
+                </div>
+                <button class="btn btn-primary" onclick="location.reload()">Book Another Session</button>
+            </div>
+        </section>
+
+        <!-- What We Help With -->
+        <section class="services">
+            <h2>We Help With Everything Tech-Related</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">📶</div>
+                    <h3>WiFi & Internet</h3>
+                    <p>Connect to WiFi, fix slow internet, understand your router</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">📧</div>
+                    <h3>Email Help</h3>
+                    <p>Set up email accounts, organize messages, send photos</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">📱</div>
+                    <h3>Phone & Tablet</h3>
+                    <p>Learn your device, install apps, adjust settings</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🖥️</div>
+                    <h3>Computer Basics</h3>
+                    <p>Files, folders, software updates, virus protection</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🖨️</div>
+                    <h3>Printer Issues</h3>
+                    <p>Connect printer, fix paper jams, print documents</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Online Safety</h3>
+                    <p>Recognize scams, secure passwords, safe browsing</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Family Tech Bridge. Helping seniors stay connected with confidence.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
